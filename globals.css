@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root { color-scheme: light dark; }
+body { @apply bg-neutral-50 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-100; }
+input, select { @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-800; }
+button { @apply cursor-pointer rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white hover:bg-emerald-700; }
+.panel { @apply rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-800/50; }
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+@media (min-width: 48rem) { body:has(nav) { padding-left: 13rem; } }
+@media print { nav, form, button, .noprint { display: none !important; } body:has(nav) { padding: 0; } .panel { break-inside: avoid; } }
